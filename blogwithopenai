@@ -1,0 +1,40 @@
+# Generate a Blog with OpenAI 📝
+
+import openai
+from dotenv import dotenv_values
+
+# Load API key from .env
+config = dotenv_values('.env')
+openai.api_key = config['API_KEY']
+
+def generate_blog(paragraph_topic):
+    """
+    Generate a paragraph about the given topic using GPT-3.5-turbo-instruct.
+    """
+    response = openai.completions.create(
+        model='gpt-3.5-turbo-instruct',
+        prompt='Write a paragraph about the following topic: ' + paragraph_topic,
+        max_tokens=400,
+        temperature=0.3
+    )
+    return response.choices[0].text.strip()
+
+def main():
+    """
+    Interactive loop to generate multiple paragraphs.
+    """
+    print("📝 Welcome to the AI Blog Generator!")
+    keep_writing = True
+    while keep_writing:
+        answer = input("\nWrite a paragraph? (Y for yes, any other key to quit): ").strip().upper()
+        if answer == 'Y':
+            paragraph_topic = input("Enter the topic for this paragraph: ").strip()
+            print("\n--- Generated Paragraph ---")
+            print(generate_blog(paragraph_topic))
+            print("----------------------------")
+        else:
+            keep_writing = False
+            print("\n✅ Blog generation session ended. Happy writing!")
+
+if __name__ == "__main__":
+    main()
